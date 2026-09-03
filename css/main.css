@@ -19,6 +19,18 @@ html {
     display: block !important;
 }
 
+.header-tagline {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 0.85em;
+    line-height: 1.45;
+    font-weight: 400;
+}
+
+.profile-text-frontend {
+    display: none;
+}
+
 ::-moz-selection {
     background: #3C3C3B;
     text-shadow: none;
@@ -111,7 +123,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 240px;
+    height: auto;
+    min-height: 240px;
     padding: 0 20px 20px 20px;
     border-bottom: 1px solid;
 }
@@ -229,6 +242,21 @@ body {
 
 .work p {
     padding-left: 15px;
+}
+
+.work .tech-stack {
+    padding-left: 15px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.work .tech-stack strong {
+    margin-right: 8px;
+}
+
+.work .tech-stack .tag {
+    margin: 3px 5px 3px 0;
+    font-size: 0.9em;
 }
 
 .linkedin-cta {
@@ -400,6 +428,11 @@ body {
         page-break-after: avoid;
         page-break-inside: avoid;
     }
+    .header-tagline {
+        font-size: 11px !important;
+        line-height: 1.4;
+        margin-top: 6px;
+    }
     .header__right {
         flex: 0 0 40%;
         padding-right: 15px;
@@ -465,6 +498,15 @@ body {
     .work p {
         font-size: 12px;
         line-height: 1.5em;
+    }
+    .work .tech-stack {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+    .work .tech-stack .tag {
+        font-size: 10px;
+        margin: 2px 4px 2px 0;
+        padding: 1px 8px;
     }
     .freelance-section {
         margin-top: 30px;
