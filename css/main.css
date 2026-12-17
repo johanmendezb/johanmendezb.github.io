@@ -6,17 +6,14 @@ html {
     line-height: 1.4;
 }
 
-/* Frontend View Styles */
-.frontend-view .hide-on-frontend {
+/* CV views: <html class="view-fullstack|view-frontend|view-product|view-fsproduct|view-lead">.
+   Elements with data-views="..." only show in the listed views. */
+.view-fullstack [data-views]:not([data-views~="fullstack"]),
+.view-frontend [data-views]:not([data-views~="frontend"]),
+.view-product [data-views]:not([data-views~="product"]),
+.view-fsproduct [data-views]:not([data-views~="fsproduct"]),
+.view-lead [data-views]:not([data-views~="lead"]) {
     display: none !important;
-}
-
-.frontend-view .profile-text-fullstack {
-    display: none !important;
-}
-
-.frontend-view .profile-text-frontend {
-    display: block !important;
 }
 
 .header-tagline {
@@ -25,10 +22,6 @@ html {
     font-size: 0.85em;
     line-height: 1.45;
     font-weight: 400;
-}
-
-.profile-text-frontend {
-    display: none;
 }
 
 ::-moz-selection {
@@ -345,26 +338,6 @@ body {
     .hide-on-print {
         display: none;
     }
-    /* In frontend view, keep frontend-only content hidden when printing */
-    .frontend-view .hide-on-frontend {
-        display: none !important;
-    }
-    .frontend-view .profile-text-fullstack {
-        display: none !important;
-    }
-    .frontend-view .profile-text-frontend {
-        display: block !important;
-    }
-    /* For full stack view (no frontend-view class), show everything */
-    html:not(.frontend-view) .hide-on-frontend {
-        display: block !important;
-    }
-    html:not(.frontend-view) .profile-text-fullstack {
-        display: block !important;
-    }
-    html:not(.frontend-view) .profile-text-frontend {
-        display: none !important;
-    }
     *,
     *:before,
     *:after {
@@ -486,12 +459,6 @@ body {
     .skill h5 {
         padding-bottom: 10px;
     }
-    /* Hide empty skill sections in frontend view when printing */
-    .frontend-view .skill.hide-on-frontend {
-        display: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
     .work {
         margin: 20px 0;
     }
@@ -524,5 +491,162 @@ body {
     .print-linkedin-disclaimer p {
         margin: 0;
         padding: 0;
+    }
+}
+/* Bullet points inside experience entries */
+.work ul {
+    margin: 0 0 0.8em;
+    padding-left: 32px;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.work li {
+    margin-bottom: 0.35em;
+}
+
+.work__title {
+    flex-wrap: wrap;
+}
+
+@media print {
+    .work ul {
+        font-size: 12px;
+        line-height: 1.5em;
+        margin-bottom: 8px;
+    }
+    .work li {
+        margin-bottom: 3px;
+        page-break-inside: avoid;
+    }
+}
+
+/* Print: skills and tech stacks as plain comma lists (compact, ATS-friendly) */
+@media print {
+    .skill {
+        margin: 6px 0;
+    }
+    .skill h5 {
+        display: inline;
+        padding: 0;
+        margin: 0;
+    }
+    .skill h5::after {
+        content: ": ";
+    }
+    .skill .tags {
+        display: inline;
+    }
+    .skill .tag,
+    .work .tech-stack .tag {
+        border: none;
+        padding: 0;
+        margin: 0;
+        height: auto;
+        line-height: inherit;
+        font-size: inherit;
+    }
+    .skill .tag:not(:last-child)::after,
+    .work .tech-stack .tag:not(:last-child)::after {
+        content: ",";
+    }
+    .work .tech-stack {
+        margin-bottom: 4px;
+    }
+    .work {
+        margin: 14px 0;
+    }
+    .work h6 {
+        padding-top: 4px;
+    }
+}
+
+/* Print: tighter vertical rhythm */
+@page {
+    margin: 12mm 10mm;
+}
+@media print {
+    .header {
+        padding: 0 10px 8px;
+        min-height: 0;
+    }
+    .content {
+        padding: 8px 10px;
+    }
+    h4 {
+        margin: 10px 0 6px;
+    }
+    .profile p {
+        margin: 0 0 6px;
+    }
+    .profile,
+    .skills,
+    .content__left {
+        margin-bottom: 8px;
+    }
+    .skill,
+    .skill .tags,
+    .skill .tag {
+        line-height: 1.45 !important;
+    }
+    .work {
+        margin: 10px 0;
+    }
+    .work p,
+    .work ul {
+        margin-bottom: 4px;
+    }
+    .work li {
+        margin-bottom: 1px;
+    }
+    .freelance-section {
+        margin-top: 14px;
+        padding-top: 10px;
+    }
+}
+@media print {
+    .work__title,
+    .work h6,
+    .work .tech-stack,
+    .work > p:first-of-type {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+    .skills {
+        padding-bottom: 0;
+    }
+    .content__right > h4:first-child {
+        margin-top: 4px;
+    }
+    .work__title .tag {
+        height: auto;
+        line-height: 1.3;
+        padding: 0 8px;
+    }
+}
+@media print {
+    .content__right {
+        display: block;
+    }
+    .work p,
+    .work ul,
+    .profile p,
+    .skill {
+        font-size: 11.5px !important;
+    }
+}
+@media print {
+    .work__title {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .work {
+        margin: 8px 0;
+    }
+}
+@media print {
+    h4 {
+        break-after: avoid;
+        page-break-after: avoid;
     }
 }

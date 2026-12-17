@@ -6,15 +6,21 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>Johan Méndez Full Stack Developer</title>
-        <meta name="description" content="Johan Méndez is a full stack developer based in Colombia">
+        <title>Johan Méndez | Senior Full Stack Engineer</title>
+        <meta name="description" content="Johan Méndez is a senior full stack engineer based in Colombia, leading teams and building AI-enabled products end to end">
         <script>
-            // Check for frontend view query parameter
-            const urlParams = new URLSearchParams(window.location.search);
-            const isFrontendView = urlParams.get('frontend') === 'true' || urlParams.get('view') === 'frontend';
-            if (isFrontendView) {
-                document.documentElement.classList.add('frontend-view');
-            }
+            // CV view: ?view=frontend | ?view=product (aliases: fde, gtm) | ?view=fullstack-product (aliases: product-fullstack, pe) | ?view=lead (aliases: frontend-lead, tech-lead). Default: fullstack.
+            (function() {
+                var p = new URLSearchParams(window.location.search);
+                var v = (p.get('view') || '').toLowerCase();
+                if (p.get('frontend') === 'true') v = 'frontend';
+                if (v === 'fde' || v === 'gtm') v = 'product';
+                if (v === 'fullstack-product' || v === 'product-fullstack' || v === 'pe') v = 'fsproduct';
+                if (v === 'frontend-lead' || v === 'tech-lead') v = 'lead';
+                if (['frontend', 'lead', 'product', 'fsproduct'].indexOf(v) === -1) v = 'fullstack';
+                document.documentElement.classList.add('view-' + v);
+                document.documentElement.setAttribute('data-view', v);
+            })();
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -31,8 +37,8 @@
         <header class="header">
             <div class="header__right">
                 <h1>Johan Méndez</h1>
-                <h3 class="header-title">Full Stack Developer</h3>
-                <p class="header-tagline">AI-Native Engineering | 12+ Years Shipping Products | Product-Minded, Process-Driven | Startup Core Contributor</p>
+                <h3 class="header-title" data-text-frontend="Senior Frontend Engineer" data-text-lead="Lead Frontend Engineer" data-text-product="Senior Product Engineer" data-text-fsproduct="Senior Full Stack Engineer">Senior Full Stack Engineer</h3>
+                <p class="header-tagline" data-text-frontend="AI-Native Engineering | Product-Minded Frontend" data-text-lead="Technical Leadership | AI-Native Engineering | Full Stack Delivery" data-text-product="AI Integrations & Automation | Systems Integration | Customer-Facing Delivery" data-text-fsproduct="Product Engineering | AI-Enabled Products | End-to-End Ownership">AI-Native Engineering | Technical Leadership | End-to-End Product Ownership</p>
                 <a class="hide-on-print pointer" onclick="window.print();" title="print me ;)"><img src="./img/printer.svg"></a>
             </div>
             <div class="header__left">
@@ -46,138 +52,301 @@
             <div class="content__left">
                 <div class="profile">
                     <h4>PROFILE</h4>
-                    <p class="profile-text-fullstack">Product-minded Full Stack Developer with a strong frontend foundation and 12+ years building and shipping digital products across fintech, e-commerce, logistics, telecommunications, tourism, and propTech. I focus on maintainable, accessible, and performant products. Over the years my role has expanded across backend integrations, architecture, product development, and AI-assisted engineering, often owning work from the initial idea through to launch.</p>
-                    <p class="profile-text-fullstack">I use GenAI as part of my daily development workflow to move faster, explore ideas, automate repetitive work, and build products from the ground up without losing focus on quality or good engineering practices. While my expertise is strongest on the frontend, I know my way around backend APIs, databases, and infrastructure, so I can work independently across the stack.</p>
-                    <p class="profile-text-fullstack">Working as a core team member in early-stage startups shaped how I approach engineering. I'm comfortable taking an idea, turning it into something concrete, making technical decisions along the way, and working closely with product, design, and business teams to get it shipped. I enjoy environments where the scope is not always clearly defined and where engineers are expected to think beyond the code.</p>
-                    <p class="profile-text-fullstack">I care about how products are built as much as what gets built: keeping codebases maintainable, improving development workflows, establishing practical standards, and helping teams move with more confidence and consistency. I'm especially interested in the intersection of engineering, product, and AI: building useful things, figuring out what actually needs to exist, and getting from idea to production as efficiently as possible.</p>
-                    <p class="profile-text-frontend">Senior Frontend Engineer with 12+ years building and shipping digital products across fintech, e-commerce, logistics, telecommunications, tourism, and propTech. I focus on maintainable, accessible, and performant products. Over the years my role has expanded into backend integrations, architecture, product development, and AI-assisted engineering.</p>
-                    <p class="profile-text-frontend">I use GenAI as part of my development workflow to move faster, explore ideas, automate repetitive work, and build products from the ground up without losing focus on quality or good engineering practices.</p>
-                    <p class="profile-text-frontend">Working in early-stage startups shaped how I approach engineering. I'm comfortable taking an idea, turning it into something concrete, making technical decisions along the way, and working closely with product, design, and business teams to get it shipped. I enjoy environments where the scope is not always clearly defined and where engineers are expected to think beyond the code.</p>
-                    <p class="profile-text-frontend">I care about how products are built as much as what gets built: keeping codebases maintainable, improving development workflows, establishing practical standards, and helping teams move with more confidence and consistency. I'm especially interested in the intersection of engineering, product, and AI: building useful things, figuring out what actually needs to exist, and getting from idea to production as efficiently as possible.</p>
+                    <p data-views="fullstack">Senior full stack engineer with 12+ years building and shipping digital products across fintech, e-commerce, logistics, telecommunications, tourism, and propTech. I work across React and Next.js frontends, Node.js and Python backends, and cloud infrastructure on AWS and Azure with Docker, Kubernetes, and CI/CD, with my deepest expertise on the frontend.</p>
+                    <p data-views="fullstack">Leadership has been part of every role: leading teams and projects, setting technical standards, reviewing code, mentoring engineers, and working with product, stakeholders, and clients to turn ambiguous problems into production-ready software, in agency teams and early-stage startups alike.</p>
+                    <p data-views="fullstack">I apply AI-native engineering to product development, from LLM integrations inside products to agentic development workflows with Claude Code: specialized subagents, project skills, guardrail hooks, and test-first verification. I keep ownership of technical decisions, review, security, and maintainability.</p>
+                    <p data-views="frontend">Senior frontend engineer with 12+ years building and shipping digital products across fintech, e-commerce, logistics, telecommunications, tourism, and propTech. Deep experience in React, Next.js, and TypeScript, with a focus on UI architecture, accessibility, performance, and frontend security, backed by hands-on work with Node.js and Python services, cloud infrastructure, and CI/CD.</p>
+                    <p data-views="frontend">I have led frontend work across most of my roles, setting standards, reviewing code, and mentoring engineers, while working closely with product, design, and stakeholders to turn ambiguous ideas into maintainable, production-ready interfaces.</p>
+                    <p data-views="frontend">I work with an agentic development workflow, using Claude Code subagents, skills, and hooks with test-first verification, to explore, implement, and test faster, while keeping ownership of technical decisions, code review, and quality.</p>
+                    <p data-views="lead">Lead frontend engineer with 12+ years building and shipping digital products across fintech, e-commerce, logistics, telecommunications, tourism, and propTech. Leadership has been part of every role: technical lead at an agency, frontend lead on client engagements, lead engineer on independent products, and the person teams turn to for architecture, standards, and code review.</p>
+                    <p data-views="lead">Hands-on across the stack: React, Next.js, and TypeScript at the core, with Node.js and Python services, cloud infrastructure on AWS and Azure, Docker, Kubernetes, and CI/CD. I mentor engineers, interview candidates, align with product and stakeholders, and keep teams shipping with quality.</p>
+                    <p data-views="lead">I lead AI adoption with a practical, responsible approach: I defined a GenAI framework for a product team, and I run my own agentic workflow on Claude Code with specialized subagents, guardrail hooks, and test-first verification, while keeping ownership of technical decisions and quality.</p>
+                    <p data-views="product">Senior product engineer with 12+ years turning business problems into working software across fintech, e-commerce, logistics, telecommunications, mining operations, and propTech. I connect products to the systems and workflows around them: third-party services, payments, authentication, messaging channels, operational data, cloud infrastructure, and AI.</p>
+                    <p data-views="product">I work directly with founders, stakeholders, and client teams to understand how the work actually gets done, shape the solution, lead the build end to end, and hand it over with documentation the team can run with. Much of my recent work sits close to revenue and operations: growth-team products, post-sale automation, and internal tooling.</p>
+                    <p data-views="fsproduct">Senior full stack engineer with 12+ years building and shipping products across fintech, e-commerce, logistics, telecommunications, mining operations, and propTech. I work across the whole stack, from interfaces and APIs to data models, cloud infrastructure, containers, and CI/CD pipelines, with my deepest expertise on the frontend.</p>
+                    <p data-views="fsproduct">I care as much about what gets built as how it gets built. I work with founders, stakeholders, and users to understand the problem, shape the scope, ship end to end, and iterate, and I have led the technical side of teams and projects throughout my career: standards, code review, mentoring, and delivery.</p>
+                    <p data-views="product fsproduct">I build with AI on two fronts: inside products, such as conversational assistants over operational data and automated workflows, and in how I engineer, with agentic workflows built on specialized subagents, guardrails, and test-first verification, always under human review. The aim is the same on both: less manual work, faster delivery, and results people can trust.</p>
                 </div>
                 <div class="skills">
                     <h4>SKILLS</h4>
-                    <div class="skill">
-                        <h5>General skills</h5>
+                    <div class="skill" data-views="lead">
+                        <h5>Leadership</h5>
                         <div class="tags">
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Javascript</span>
-                            <span class="tag">Mentoring</span>
-                            <span class="tag">Code Review</span>
                             <span class="tag">Technical Leadership</span>
-                            <span class="tag">HTML & CSS</span>
-                            <span class="tag">Unit testing</span>
-                            <span class="tag">E2E Testing</span>
-                            <span class="tag">Jest</span>
-                            <span class="tag">Accessibility(AA, AAA)</span>
-                            <span class="tag ">Automation tools</span>
-                            <span class="tag ">Module bundlers</span>
-                            <span class="tag">GIT</span>
-                            <span class="tag ">Headless CMS</span>
-                            <span class="tag">System Design</span>
-                            <span class="tag">Product Specs</span>
-                            <span class="tag">End-to-end Ownership</span>
+                            <span class="tag">Frontend Team Lead</span>
+                            <span class="tag">Mentoring & 1:1s</span>
+                            <span class="tag">Code Review</span>
+                            <span class="tag">Technical Standards</span>
+                            <span class="tag">Architecture Decisions</span>
+                            <span class="tag">Hiring & Interviews</span>
+                            <span class="tag">Stakeholder Alignment</span>
+                            <span class="tag">Client Collaboration</span>
+                            <span class="tag">AI Adoption</span>
+                            <span class="tag">Technical Documentation</span>
                         </div>
                     </div>
-                    <div class="skill">
+                    <div class="skill" data-views="fsproduct">
                         <h5>Frontend</h5>
                         <div class="tags">
-                            <span class="tag">React & React Native</span>
+                            <span class="tag">React</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React Native</span>
                             <span class="tag">Vue.js</span>
-                            <span class="tag">Nuxt.js</span>
-                            <span class="tag">NextJS</span>
-                            <span class="tag">SSR/SSG</span>
-                            <span class="tag">PWA</span>
-                            <span class="tag">Graphql</span>
-                            <span class="tag">Apollo</span>
-                            <span class="tag">Monorepos</span>
-                            <span class="tag">Turborepo</span>
-                            <span class="tag">Nx</span>
-                            <span class="tag">Jest</span>
+                            <span class="tag">UI Architecture</span>
+                            <span class="tag">SSR / SSG</span>
                             <span class="tag">State Management</span>
-                            <span class="tag ">Redux</span>
-                            <span class="tag ">Testing library</span>
-                            <span class="tag ">Webpack</span>
-                            <span class="tag ">Vite</span>
-                            <span class="tag ">Grunt & Gulp</span>
-                            <span class="tag ">Angular</span>
+                            <span class="tag">Accessibility</span>
+                            <span class="tag">Performance</span>
                         </div>
                     </div>
-                    <div class="skill">
-                        <h5>AI & Machine Learning</h5>
-                        <div class="tags">
-                            <span class="tag">AI-Native Engineering</span>
-                            <span class="tag">AI-Assisted Development</span>
-                            <span class="tag">Agentic Workflows</span>
-                            <span class="tag">Agent Skills</span>
-                            <span class="tag">Multi-Agent Orchestration</span>
-                            <span class="tag">LLMs</span>
-                            <span class="tag">LangChain</span>
-                            <span class="tag">OpenAI</span>
-                            <span class="tag">Anthropic Claude</span>
-                            <span class="tag">Cursor</span>
-                            <span class="tag">Claude</span>
-                        </div>
-                    </div>
-                    <div class="skill hide-on-frontend">
-                        <h5>Backend</h5>
+                    <div class="skill" data-views="fsproduct">
+                        <h5>Backend & Data</h5>
                         <div class="tags">
                             <span class="tag">Node.js</span>
                             <span class="tag">Express</span>
-                            <span class="tag">REST APIs</span>
+                            <span class="tag">Hono</span>
                             <span class="tag">Python</span>
                             <span class="tag">Django</span>
                             <span class="tag">Flask</span>
-                            <span class="tag">Ruby</span>
-                            <span class="tag">Ruby on Rails</span>
-                            <span class="tag">Microservices</span>
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">GraphQL</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Drizzle</span>
+                            <span class="tag">PostgREST</span>
+                            <span class="tag">Redis</span>
+                            <span class="tag">Job Queues</span>
+                            <span class="tag">Auth & Sessions</span>
                         </div>
                     </div>
-                    <div class="skill hide-on-frontend">
-                        <h5>DevOps & Cloud</h5>
+                    <div class="skill" data-views="fsproduct">
+                        <h5>Cloud & DevOps</h5>
                         <div class="tags">
                             <span class="tag">AWS</span>
-                            <span class="tag">Lambda</span>
-                            <span class="tag">Serverless</span>
-                            <span class="tag">S3</span>
-                            <span class="tag">Elastic Beanstalk</span>
-                            <span class="tag">CloudWatch</span>
-                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">Azure</span>
                             <span class="tag">Docker</span>
+                            <span class="tag">Kubernetes</span>
                             <span class="tag">CI/CD</span>
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">Serverless</span>
+                            <span class="tag">Railway</span>
+                            <span class="tag">Blue/Green & Zero-Downtime Releases</span>
+                            <span class="tag">Multi-environment Deploys</span>
+                            <span class="tag">Monitoring & Health Checks</span>
                         </div>
                     </div>
-                    <div class="skill ">
-                        <h5>Media Tools</h5>
+                    <div class="skill" data-views="fsproduct">
+                        <h5>Integrations</h5>
                         <div class="tags">
-                            <span class="tag">Adobe suite</span>
-                            <span class="tag">Figma, Sketch, Adobe XD</span>
-                            <span class="tag">Basic 3d tools usage</span>
+                            <span class="tag">Third-party APIs</span>
+                            <span class="tag">Payments</span>
+                            <span class="tag">Open Banking</span>
+                            <span class="tag">Messaging Platforms (Telegram, WhatsApp)</span>
+                            <span class="tag">OCR</span>
+                            <span class="tag">Multi-tenant SaaS</span>
                         </div>
                     </div>
-                    <div class="skill">
-                        <h5>Web principles</h5>
+                    <div class="skill" data-views="fsproduct">
+                        <h5>Quality & Testing</h5>
                         <div class="tags">
-                            <span class="tag ">Cross-Browser compatibility</span>
-                            <span class="tag ">KISS principle</span>
-                            <span class="tag">Performance optimization</span>
-                            <span class="tag  ">Core Web Vitals</span>
-                            <span class="tag  ">OOCSS, BEM, SMACSS</span>
+                            <span class="tag">Vitest</span>
+                            <span class="tag">Playwright</span>
+                            <span class="tag">Jest</span>
+                            <span class="tag">Testing Library</span>
+                            <span class="tag">E2E Testing</span>
                             <span class="tag">TDD</span>
+                            <span class="tag">Code Review</span>
+                            <span class="tag">Frontend Security</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="product">
+                        <h5>Integrations & Systems</h5>
+                        <div class="tags">
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">GraphQL</span>
+                            <span class="tag">Third-party APIs</span>
+                            <span class="tag">Payments</span>
+                            <span class="tag">Open Banking</span>
+                            <span class="tag">Auth & Sessions</span>
+                            <span class="tag">Messaging Platforms (Telegram, WhatsApp)</span>
+                            <span class="tag">OCR</span>
+                            <span class="tag">Multi-tenant SaaS</span>
+                            <span class="tag">Job Queues</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Redis</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="product fsproduct">
+                        <h5>AI & Automation</h5>
+                        <div class="tags">
+                            <span class="tag">LLM Integrations</span>
+                            <span class="tag">Conversational Assistants</span>
+                            <span class="tag">OpenAI</span>
+                            <span class="tag">Anthropic Claude</span>
+                            <span class="tag">LangChain</span>
+                            <span class="tag">Workflow Automation</span>
+                            <span class="tag">Agentic Workflows</span>
+                            <span class="tag">Claude Code</span>
+                            <span class="tag">Subagents & Orchestration</span>
+                            <span class="tag">Agent Skills</span>
+                            <span class="tag">Hooks & Guardrails</span>
+                            <span class="tag">MCP</span>
+                            <span class="tag">Spec-Driven Development</span>
+                            <span class="tag">Cursor</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="product fsproduct">
+                        <h5>Product & Delivery</h5>
+                        <div class="tags">
+                            <span class="tag">Discovery</span>
+                            <span class="tag">Requirements Gathering</span>
+                            <span class="tag">Product Specs</span>
+                            <span class="tag">Stakeholder Alignment</span>
+                            <span class="tag">Client Collaboration</span>
+                            <span class="tag">End-to-end Ownership</span>
+                            <span class="tag">Technical Leadership</span>
+                            <span class="tag">Mentoring</span>
+                            <span class="tag">Technical Documentation</span>
+                            <span class="tag">Handoff & Enablement</span>
+                            <span class="tag">Growth Products</span>
+                            <span class="tag">Internal Tooling</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="product">
+                        <h5>Engineering</h5>
+                        <div class="tags">
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express</span>
+                            <span class="tag">Hono</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Django</span>
+                            <span class="tag">React Native</span>
+                            <span class="tag">Vue.js</span>
+                            <span class="tag">Vitest</span>
+                            <span class="tag">Playwright</span>
+                            <span class="tag">Frontend Security</span>
+                            <span class="tag">Accessibility</span>
+                            <span class="tag">Performance</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="fullstack frontend lead">
+                        <h5>Frontend Engineering</h5>
+                        <div class="tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React Native</span>
+                            <span class="tag">Vue.js</span>
+                            <span class="tag">Nuxt.js</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">UI Architecture</span>
+                            <span class="tag">SSR / SSG</span>
+                            <span class="tag">PWA</span>
+                            <span class="tag">State Management</span>
+                            <span class="tag">Redux</span>
+                            <span class="tag">GraphQL</span>
+                            <span class="tag">Apollo</span>
+                            <span class="tag">Monorepos</span>
+                            <span class="tag">Turborepo</span>
+                            <span class="tag">Vite</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="fullstack frontend lead">
+                        <h5>Backend & APIs</h5>
+                        <div class="tags">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express</span>
+                            <span class="tag">Hono</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Django</span>
+                            <span class="tag">Flask</span>
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">GraphQL</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Drizzle</span>
+                            <span class="tag">PostgREST</span>
+                            <span class="tag">Redis</span>
+                            <span class="tag">Job Queues</span>
+                            <span class="tag">Auth & Sessions</span>
+                            <span class="tag">Third-party Integrations</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="fullstack frontend lead product">
+                        <h5>Cloud & DevOps</h5>
+                        <div class="tags">
+                            <span class="tag">AWS (Lambda, S3, Elastic Beanstalk, CloudWatch)</span>
+                            <span class="tag">Azure</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Kubernetes</span>
+                            <span class="tag">CI/CD</span>
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">Serverless</span>
+                            <span class="tag">Railway</span>
+                            <span class="tag">Blue/Green & Zero-Downtime Releases</span>
+                            <span class="tag">Multi-environment Deploys</span>
+                            <span class="tag">Monitoring & Health Checks</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="fullstack frontend lead">
+                        <h5>Quality & Architecture</h5>
+                        <div class="tags">
+                            <span class="tag">Vitest</span>
+                            <span class="tag">Playwright</span>
+                            <span class="tag">Jest</span>
+                            <span class="tag">Testing Library</span>
+                            <span class="tag">E2E Testing</span>
+                            <span class="tag">TDD</span>
+                            <span class="tag">Accessibility (AA, AAA)</span>
+                            <span class="tag">Performance</span>
+                            <span class="tag">Core Web Vitals</span>
                             <span class="tag">SEO</span>
-                            <span class="tag ">Responsive first</span>
-                            <span class="tag ">DRY</span>
-                            <span class="tag ">Agile/Scrum</span>
-                            <span class="tag ">Technical Documentation</span>
+                            <span class="tag">Frontend Security</span>
+                            <span class="tag">XSS Prevention</span>
+                            <span class="tag">System Design</span>
                             <span class="tag">Design Patterns</span>
-                            <span class="tag">Code Architecture</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="fullstack frontend lead">
+                        <h5>AI Engineering</h5>
+                        <div class="tags">
+                            <span class="tag">LLM Integrations</span>
+                            <span class="tag">OpenAI</span>
+                            <span class="tag">Anthropic Claude</span>
+                            <span class="tag">LangChain</span>
+                            <span class="tag">Agentic Workflows</span>
+                            <span class="tag">Claude Code</span>
+                            <span class="tag">Subagents & Orchestration</span>
+                            <span class="tag">Agent Skills</span>
+                            <span class="tag">Hooks & Guardrails</span>
+                            <span class="tag">MCP</span>
+                            <span class="tag">Spec-Driven Development</span>
+                            <span class="tag">Cursor</span>
+                        </div>
+                    </div>
+                    <div class="skill" data-views="fullstack frontend">
+                        <h5>Leadership & Collaboration</h5>
+                        <div class="tags">
+                            <span class="tag">Technical Leadership</span>
+                            <span class="tag">Mentoring</span>
+                            <span class="tag">Code Review</span>
+                            <span class="tag">Hiring & Interviews</span>
+                            <span class="tag">End-to-end Ownership</span>
+                            <span class="tag">Product Specs</span>
+                            <span class="tag">Technical Documentation</span>
+                            <span class="tag">Figma</span>
                         </div>
                     </div>
                     <div class="skill">
                         <h5>Languages</h5>
                         <div class="tags">
-                            <span class="tag">Spanish</span>
-                            <span class="tag">English</span>
+                            <span class="tag">Spanish (native)</span>
+                            <span class="tag">English (C1)</span>
                         </div>
                     </div>
                 </div>
@@ -195,102 +364,97 @@
                 <section class="work">
                     <div class="work__title">
                         <h5>Plan A Technologies</h5>
-                        <span class="tag">Senior Software Engineer</span>
+                        <span class="tag">Senior Full Stack Engineer</span>
                     </div>
-                    <h6>Feb 2026 - Present, 8 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag">JavaScript</span> <span class="tag">Web Security</span> <span class="tag">XSS Prevention</span></p>
-                    <p class="">Senior frontend engineer embedded at Compass, a leading proptech company, supporting the integration of two large organizations into a unified platform. Focus on ensuring a smooth and secure transition, with emphasis on implementing and maintaining frontend security best practices, including XSS prevention and secure handling of user data.</p>
-                    <p>Collaborate closely with cross-functional teams to align systems, protect user data, and deliver a reliable, cohesive user experience throughout this complex merger. Also contributing to a major brand acquisition, leading branding neutralization efforts to unify the platform experience across both organizations.</p>
+                    <h6 data-start="2026-02">Feb 2026 - Present</h6>
+                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag">Node.js</span> <span class="tag">Playwright</span> <span class="tag">CI/CD</span> <span class="tag">Web Security</span></p>
+                    <p>Senior full stack engineer embedded at Compass, a leading propTech company, during the integration of two large organizations into a unified platform after a major acquisition.</p>
+                    <ul>
+                        <li>Lead the brand-neutralization effort, coordinating changes across teams to unify the platform experience for both organizations.</li>
+                        <li>Work across the stack, from React interfaces to Node.js services, aligning systems with cross-functional teams so the experience stays reliable while the underlying platforms change.</li>
+                        <li>Own security practices through the transition, including XSS prevention and secure handling of user data.</li>
+                        <li>Maintain a broad set of Playwright end-to-end tests and optimize them regularly, tracking down flaky tests so the suite stays fast and reliable in CI.</li>
+                    </ul>
                 </section>
                 <section class="work">
                     <div class="work__title">
                         <h5>Belong</h5>
-                        <span class="tag">Senior Frontend Developer</span>
+                        <span class="tag">Senior Product Engineer</span>
                     </div>
                     <h6>Apr 2023 - Dec 2025, 2 yrs 9 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag">Next.js</span> <span class="tag">Node.js</span> <span class="tag">Python</span> <span class="tag">PostgreSQL</span> <span class="tag">AWS</span> <span class="tag">LangChain</span> <span class="tag">OpenAI</span></p>
-                    <p class="">Part of the Growth team at this fast-paced startup, where I took on a dynamic cross-functional role building features for both customer-facing and internal products.</p>
-                    <p>Owned end-to-end product development: from strategic definition with stakeholders and C-level executives through to development, testing, documentation, and team demos. Transformed raw ideas into live products by implementing structured product development processes. Leveraged AI to accelerate deliveries and optimize workflows. Defined and implemented an ethical and structured framework for the team to work with Generative AI tools (including Cursor, Claude, and OpenAI) in our daily development workflow, ensuring responsible use while maximizing productivity gains. Automated communications, content creation, and team processes to support rapid-fire execution. Operated in a high-velocity environment where adaptability and wearing multiple hats was essential.</p>
+                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag">Next.js</span> <span class="tag">Node.js</span> <span class="tag">Python</span> <span class="tag">PostgreSQL</span> <span class="tag">AWS</span> <span class="tag">GitHub Actions</span> <span class="tag">LangChain</span> <span class="tag">OpenAI</span></p>
+                    <p data-views="fullstack frontend lead">Growth team at a fast-paced startup, building customer-facing and internal products in a cross-functional role.</p>
+                    <ul data-views="fullstack frontend lead">
+                        <li><strong>Full stack delivery:</strong> built features across Next.js frontends and Node.js and Python services on AWS, including LLM-powered features with LangChain and OpenAI, and automated CI/CD pipelines with GitHub Actions.</li>
+                        <li><strong>Product leadership:</strong> owned features end to end, from strategic definition with stakeholders and C-level executives through development, testing, documentation, and demos, and helped introduce a structured product development process.</li>
+                        <li><strong>AI adoption:</strong> led the team's adoption of Generative AI tools (Cursor, Claude, OpenAI), defining a responsible framework for daily development that balanced productivity with quality and safe use.</li>
+                        <li><strong>Automation:</strong> automated communications, content creation, and team processes to support high-velocity execution.</li>
+                    </ul>
+                    <p data-views="product fsproduct">Growth team at a fast-paced startup, building customer-facing products and internal tools close to the business.</p>
+                    <ul data-views="product fsproduct">
+                        <li><strong>Growth products:</strong> owned features end to end across Next.js frontends and Node.js and Python services on AWS, with CI/CD automation in GitHub Actions, from strategic definition with stakeholders and C-level executives through development, testing, documentation, and demos.</li>
+                        <li><strong>Workflow automation:</strong> automated communications, content creation, and internal team processes to support high-velocity execution.</li>
+                        <li><strong>AI enablement:</strong> led the team's adoption of Generative AI tools, defining a responsible framework that balanced productivity gains with quality and safe use.</li>
+                        <li><strong>Process:</strong> helped introduce a structured product development process to turn raw ideas into live products.</li>
+                    </ul>
                 </section>
                 <section class="work">
                     <div class="work__title">
                         <h5>YML</h5>
-                        <span class="tag">Senior Software Engineer (Fintech)</span>
+                        <span class="tag">Frontend Tech Lead (Fintech)</span>
+                        <span class="tag">Senior Software Engineer</span>
                     </div>
                     <h6>Dec 2021 - Mar 2023, 1 yr 4 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">Next.js</span> <span class="tag">Vue 3</span> <span class="tag">Nuxt 3</span> <span class="tag">TypeScript</span> <span class="tag">SSR</span> <span class="tag">Contentful</span> <span class="tag">Node.js</span> <span class="tag">REST APIs</span></p>
-                    <p>Developed a Progressive Web Application (PWA) for a fintech company offering short-term loans. Worked on the client's product using React and Next.js, building high-performance components and implementing server-side rendering for optimal user experience. Provided architectural and technical solutions for different flows on the app, delivered as widgets. Also developed YML's custom internal product using Vue 3 and Nuxt 3 with a Server-Side Rendering (SSR) approach and Contentful. Integrated open banking services, custom authentication, and session handling services.</p>
-                    <p class="">Ensured focus on security, personal data handling, and code quality. Worked closely with the client to understand their requirements and translate them into technical tasks. Provided extensive support to the team and the client's team, ensuring a smooth handoff of the project. Created thorough documentation to support the project, facilitating future maintenance and updates.</p>
+                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">Next.js</span> <span class="tag">Vue 3</span> <span class="tag">Nuxt 3</span> <span class="tag">TypeScript</span> <span class="tag">SSR</span> <span class="tag">Node.js</span> <span class="tag">REST APIs</span> <span class="tag">Contentful</span></p>
+                    <p><strong>Frontend Tech Lead (Fintech)</strong>, latest project</p>
+                    <ul data-views="fullstack frontend lead">
+                        <li>Led the frontend of a PWA for a short-term lending fintech built with React and Next.js (SSR), owning architecture, technical decisions, code review, and delivery alongside the client's team.</li>
+                        <li>Designed key app flows as embeddable widgets on top of Node.js services and REST APIs, and integrated open banking services, custom authentication, and session handling with a focus on security and personal data.</li>
+                        <li>Translated client requirements into technical work, documented the system, and led a smooth handoff to the client's team.</li>
+                    </ul>
+                    <ul data-views="product fsproduct">
+                        <li>Led the frontend of a short-term lending fintech PWA (React, Next.js, SSR), owning architecture, technical decisions, code review, and delivery alongside the client's team.</li>
+                        <li>Client-facing delivery: turned client requirements into technical work and designed key app flows as embeddable widgets on top of Node.js services and REST APIs.</li>
+                        <li>Integrated open banking services, custom authentication, and session handling, with careful handling of personal and financial data, and led a documented handoff.</li>
+                    </ul>
+                    <p><strong>Senior Software Engineer</strong>, first project</p>
+                    <ul>
+                        <li>Built YML's internal product with Vue 3, Nuxt 3 (SSR), and Contentful.</li>
+                    </ul>
                 </section>
                 <section class="work">
                     <div class="work__title">
                         <h5>Huge</h5>
                         <span class="tag">Technical Lead</span>
-                    </div>
-                    <h6>July 2021 - December 2021, 6 months</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">Next.js</span> <span class="tag">GraphQL</span> <span class="tag">Apollo Client</span> <span class="tag">Contentful</span> <span class="tag">TypeScript</span> <span class="tag">Vue.js</span></p>
-                    <p>Facilitated team's work and ensured the highest technical quality. Mentored engineers in their career growth and led the Vue.js league, a large and continuously growing study group with defined goals.</p>
-                    <p>Led development of an office booking SSR page using a headless approach with Contentful, React, Next.js, GraphQL, and Apollo Client. Led development of an important music platform site focused on smooth transitions and animated content visualization, utilizing React, Next.js, Contentful, and GraphQL.</p>
-                    <p class="">Established foundational code and technical standards for projects, serving as a go-to resource for the team. Worked closely with product and client teams to define feature requirements and refine tasks. Ensured excellent accessibility and SEO by optimizing site content and implementing a blog with rich context.</p>
-                    <p class="">Led by example, maintaining technical work capacity and providing code review and feedback. Conducted regular 1:1s with team members, providing constructive feedback and addressing concerns to foster open communication and promote personal and professional growth. Conducted several interviews for front-end developers, assessing their technical skills and cultural fit.</p>
-                </section>
-                <section class="work ">
-                    <div class="work__title">
-                        <h5>Huge</h5>
                         <span class="tag">Senior Web Engineer</span>
                     </div>
-                    <h6>March 2019 - July 2021, 2 yrs 5 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">Next.js</span> <span class="tag">GraphQL</span> <span class="tag">Contentful</span> <span class="tag">Vue.js</span> <span class="tag">Drupal</span> <span class="tag">Python</span> <span class="tag">Flask</span> <span class="tag">JavaScript</span></p>
-                    <p>Developed and maintained multiple websites, including a content-heavy platform for a pesticide, utilizing React.js, Next.js, GraphQL, and Contentful to optimize performance and user experience.</p>
-                    <p>Worked on a high-end jewelry e-commerce site built with Vue.js and Drupal, featuring extensive product customization. Collaborated on a marketing site for Google Labs, utilizing Flask Python and vanilla JavaScript, incorporating particle animations and transitions to deliver a smooth and engaging user experience.</p>
+                    <h6>Mar 2019 - Dec 2021, 2 yrs 10 mos</h6>
+                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">Next.js</span> <span class="tag">TypeScript</span> <span class="tag">GraphQL</span> <span class="tag">Apollo</span> <span class="tag">Contentful</span> <span class="tag">Vue.js</span> <span class="tag">Python</span> <span class="tag">Flask</span> <span class="tag">AWS</span> <span class="tag">Azure</span> <span class="tag">Kubernetes</span></p>
+                    <p><strong>Technical Lead</strong> (Jul 2021 - Dec 2021)</p>
+                    <ul>
+                        <li>Led the team building an office-booking SSR site and a music platform site with animated content, using React, Next.js, GraphQL, Apollo, and Contentful.</li>
+                        <li>Ran zero-downtime releases on Kubernetes in Azure with a blue/green approach: the new version was verified before traffic switched over, and rollback was a switch back.</li>
+                        <li>Set code and technical standards, reviewed code, and refined requirements with product and client teams, with attention to accessibility and SEO.</li>
+                        <li>Mentored engineers through regular 1:1s, led the Vue.js study league, and interviewed frontend candidates, while staying hands-on.</li>
+                    </ul>
+                    <p><strong>Senior Web Engineer</strong> (Mar 2019 - Jul 2021)</p>
+                    <ul>
+                        <li>Built a Google Labs marketing site end to end, with a Python (Flask) backend and an animated JavaScript frontend, and shipped client sites on AWS.</li>
+                        <li>Built a content-heavy brand platform (React, Next.js, GraphQL, Contentful) and a high-end jewelry e-commerce site with product customization (Vue.js, Drupal).</li>
+                    </ul>
                 </section>
                 <section class="work">
                     <div class="work__title">
-                        <h5>Publicis Global Delivery (PGD)</h5>
-                        <span class="tag">Senior Frontend Developer</span>
+                        <h5>Earlier experience</h5>
                     </div>
-                    <h6>May 2018 - Mar 2019, 11 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">Next.js</span> <span class="tag">JavaScript</span> <span class="tag">HTML5</span> <span class="tag">CSS3</span> <span class="tag">Webpack</span></p>
-                    <p>Worked for a large cruise ship company, focusing on improving the platform's accessibility and performance. Successfully helped the company achieve an AAA accessibility rating for the entire platform and implemented several performance optimization techniques using React.</p>
-                </section>
-                <section class="work">
-                    <div class="work__title">
-                        <h5>BITS Americas S.A.S</h5>
-                        <span class="tag">Senior Frontend Developer</span>
-                    </div>
-                    <h6>Sep 2017 - May 2018, 9 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">Angular</span> <span class="tag">JavaScript</span> <span class="tag">jQuery</span> <span class="tag">OOP</span> <span class="tag">HTML5</span> <span class="tag">CSS3</span></p>
-                    <p>Provided consulting and architecture development services for a large telecommunications company, focusing on improving website performance for users with slow network speeds, outdated operating systems, and browsers.</p>
-                    <p>Refactored and improved legacy jQuery code using JavaScript and Object-Oriented Programming (OOP) principles, implementing modern coding practices and optimizing the codebase for performance and scalability. Developed several key features on the platform using Angular.</p>
-                </section>
-                <section class="work">
-                    <div class="work__title">
-                        <h5>Liftit</h5>
-                        <span class="tag">Frontend Developer, Product Development</span>
-                    </div>
-                    <h6>Oct 2016 - Aug 2017, 11 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">React</span> <span class="tag">React Native</span> <span class="tag">Redux</span> <span class="tag">Redux Sagas</span> <span class="tag">JavaScript</span></p>
-                    <p>As part of a team at a startup in the truck operation industry, worked on two major projects: a web app called "liftit.co" and an Android app called "liftit operadores." Throughout the project lifecycle, was involved in product planning and worked closely with stakeholders to ensure high-quality solutions.</p>
-                    <p>The stack included React and React Native, along with Redux, Sagas, and pure stateless components. With a focus on efficiency and quality, successfully developed and launched both applications in record time, resulting in a positive impact on business and user experience.</p>
-                </section>
-                <section class="work">
-                    <div class="work__title">
-                        <h5>Mesfix</h5>
-                        <span class="tag">Frontend, UX</span>
-                    </div>
-                    <h6>Dec 2015 - Oct 2016, 11 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">Polymer</span> <span class="tag">JavaScript</span> <span class="tag">Microservices</span> <span class="tag">HTML5</span> <span class="tag">CSS3</span></p>
-                    <p>As a frontend developer for a fintech startup specializing in crowdfactoring, played a key role in taking the Minimum Viable Product (MVP) to the next level. Leveraged expertise in Polymer and microservices to develop a robust and scalable interface that met user needs.</p>
-                    <p>Worked closely with founders to define and implement new technologies to optimize workflows and streamline processes across all areas of the platform. Also played a significant role in product management and UX research, collaborating closely with cross-functional teams to gather feedback, identify pain points, and incorporate insights into the development process.</p>
-                </section>
-                <section class="work">
-                    <div class="work__title">
-                        <h5>Vlipco</h5>
-                        <span class="tag">Frontend Developer</span>
-                    </div>
-                    <h6>Jan 2014 - Apr 2015, 1 yr 4 mos</h6>
-                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">HTML5</span> <span class="tag">CSS3</span> <span class="tag">JavaScript</span> <span class="tag">jQuery</span> <span class="tag">CMS</span></p>
-                    <p>Started with basic HTML, CSS animations, and the use of API services with JavaScript, gaining a better understanding of how the web works. Worked with popular CMS platforms to develop and maintain websites.</p>
+                    <h6>Jan 2014 - Mar 2019</h6>
+                    <ul>
+                        <li><strong>Prodigious Latin America (Publicis Groupe)</strong>, Senior Frontend Developer: led accessibility and performance work for a large cruise company's platform, contributing to its AAA accessibility rating.</li>
+                        <li><strong>BITS Americas</strong>, Senior Frontend Developer: led frontend architecture and performance consulting for a large telecommunications company, including legacy jQuery refactoring and Angular features.</li>
+                        <li><strong>Liftit</strong>, Frontend Developer, Product Development: built and launched the web and Android apps for a trucking logistics startup (React, React Native), shaping product planning with stakeholders.</li>
+                        <li><strong>Mesfix</strong>, Frontend, UX: evolved the MVP of a crowdfactoring fintech with the founders, across product and UX research.</li>
+                        <li><strong>Vlipco</strong>, Frontend Developer: websites and CMS platforms.</li>
+                    </ul>
                 </section>
                 <h4 class="freelance-section">PROJECTS</h4>
                 <section class="work">
@@ -298,25 +462,40 @@
                         <h5>Subbot</h5>
                         <span class="tag">Partner & Full Stack Engineer</span>
                     </div>
-                    <h6>Sep 2026 - Present, 3 mos</h6>
-                    <p>A multi-tenant SaaS that turns Telegram into a storefront for content creators. Each creator gets her own bot to sell VIP subscriptions, pay-per-view content packs, custom content and video calls, while the platform automates everything that happens after the sale.</p>
-                    <p><strong>Buyer experience:</strong> buy and upload a payment receipt inside Telegram, get instant access to private channels, receive renewal reminders, and lose access automatically when a subscription expires. A "My purchases" command lets buyers recover what they bought.</p>
-                    <p><strong>Payments without a gateway:</strong> bank transfer, Nequi, Bre-B, PayPal and USDT, with OCR receipt reading, duplicate-receipt detection and multi-currency pricing (COP, USD, EUR, BRL, MXN, ARS) driven by daily exchange rates.</p>
-                    <p><strong>Creator workspace:</strong> a web panel for sales, subscribers, scheduled content, campaigns and segments, video-call booking, a team chat inbox with permissions, a tiered custom-content menu with protected delivery, and an agency mode to operate several creators.</p>
-                    <p><strong>Telegram Business "secretary":</strong> the bot answers from the creator's own account in manual, mixed or automatic mode, with an MTProto fallback when the 24-hour Business window is closed.</p>
-                    <p><strong>Operations:</strong> an internal admin console for onboarding, moderation, payouts and releases, a health center with alerts, and scheduled jobs for expirations, billing, reconciliation and exchange rates.</p>
-                    <p><strong>Platform:</strong> Next.js, React and TypeScript, Postgres served through PostgREST, grammY for the bots, deployed on Railway. Panel and bot in Spanish, English and Portuguese.</p>
-                    <p><strong>Engineering practice:</strong> AI-native workflow with Claude Code under written project rules, independent review, staging before production, architecture decision records and a release note for every delivery.</p>
+                    <h6 data-start="2026-09">Sep 2026 - Present</h6>
+                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">Next.js</span> <span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag">PostgreSQL</span> <span class="tag">PostgREST</span> <span class="tag">grammY</span> <span class="tag">Docker</span> <span class="tag">GitHub Actions</span> <span class="tag">Railway</span></p>
+                    <p>Multi-tenant SaaS that turns Telegram into a storefront for content creators, with buyer flows in Telegram, a creator web panel, and an internal admin console.</p>
+                    <ul data-views="fullstack frontend lead">
+                        <li><strong>Integrations:</strong> Telegram bots and Telegram Business (with an MTProto fallback), local and international payment methods without a gateway, OCR receipt reading with duplicate detection, and multi-currency pricing.</li>
+                        <li><strong>Infrastructure:</strong> Dockerized web and realtime services built in CI, deployed on Railway, with an external health monitor checking web, bots, and the scheduler every 5 minutes.</li>
+                        <li><strong>Engineering practice:</strong> agentic delivery with Claude Code: role-based subagents (a test-first builder, an adversarial verifier that tries to break each delivery, a release operator gated on explicit approval), guardrail hooks, a CI quality gate, and 300+ test files.</li>
+                    </ul>
+                    <ul data-views="product">
+                        <li><strong>Post-sale automation:</strong> payment verification from uploaded receipts (OCR with duplicate detection), instant access to private channels, renewal reminders, and automatic expiry, all inside Telegram.</li>
+                        <li><strong>Integrations:</strong> Telegram bots and Telegram Business (with an MTProto fallback), local and international payment methods without a gateway, and multi-currency pricing from daily exchange rates.</li>
+                        <li><strong>Growth and operations tooling:</strong> campaigns and segments, scheduled content, a team inbox with permissions, an agency mode to run several creators, and an admin console for onboarding, payouts, and health alerts.</li>
+                        <li><strong>Engineering practice:</strong> agentic delivery with Claude Code: role-based subagents (a test-first builder, an adversarial verifier that tries to break each delivery, a release operator gated on explicit approval), guardrail hooks, a CI quality gate, and 300+ test files.</li>
+                    </ul>
+                    <ul data-views="fsproduct">
+                        <li><strong>Across the stack:</strong> a Next.js creator panel and admin console, Telegram bots with grammY, a PostgreSQL data layer served through PostgREST, and scheduled jobs for expirations, billing, and exchange rates.</li>
+                        <li><strong>Infrastructure:</strong> Dockerized web and realtime services built in CI, deployed on Railway, with an external health monitor checking web, bots, and the scheduler every 5 minutes.</li>
+                        <li><strong>Post-sale automation:</strong> payment verification from uploaded receipts (OCR with duplicate detection), instant access to private channels, renewal reminders, and automatic expiry, all inside Telegram.</li>
+                        <li><strong>Engineering practice:</strong> agentic delivery with Claude Code: role-based subagents (a test-first builder, an adversarial verifier that tries to break each delivery, a release operator gated on explicit approval), guardrail hooks, a CI quality gate, and 300+ test files.</li>
+                    </ul>
                 </section>
                 <section class="work">
                     <div class="work__title">
                         <h5>Tikin</h5>
-                        <span class="tag">Independent Product</span>
+                        <span class="tag">Partner & Lead Engineer</span>
                     </div>
-                    <h6>Aug 2024 - Present, 2 yrs 1 mo</h6>
-                    <p>Tikin is an independently built digital wallet exploring how modern product development, AI-native engineering, and automation can be combined to ship complex financial products from the ground up. I own the product end to end: architecture, integrations, UI, automation, and the full lifecycle from spec to working software.</p>
-                    <p>Building agentic workflows where specialized AI agents collaborate across planning, implementation, testing, review, and iteration, including custom agent skills. The goal is to reduce manual work and accelerate the path from idea to production, while keeping a high bar: I review, correct, and own everything agents produce.</p>
-                    <p>Using Tikin as an independent engineering laboratory to stay current with emerging AI development practices and explore what the next generation of product development can look like.</p>
+                    <h6 data-start="2024-08">Aug 2024 - Present</h6>
+                    <p class="tech-stack"><strong>Tech Stack:</strong> <span class="tag">TypeScript</span> <span class="tag">Next.js</span> <span class="tag">Hono</span> <span class="tag">Drizzle</span> <span class="tag">PostgreSQL</span> <span class="tag">Redis</span> <span class="tag">React Native</span> <span class="tag">Expo</span> <span class="tag">Turborepo</span> <span class="tag">Docker</span> <span class="tag">GitHub Actions</span> <span class="tag">Vitest</span> <span class="tag">Playwright</span></p>
+                    <p>Digital wallet and creator-payments product where I lead all engineering as one of three partners: architecture, web, API, mobile, integrations, and infrastructure.</p>
+                    <ul>
+                        <li><strong>Platform:</strong> Turborepo monorepo with a Next.js web app, a Hono API with Drizzle on PostgreSQL, background workers on Redis job queues, and a React Native (Expo) app.</li>
+                        <li><strong>Delivery and testing:</strong> GitHub Actions CI/CD deploying to develop, staging, and production on Railway, with zero-downtime blue/green releases; Vitest across web and API, and a Playwright E2E suite covering auth, payment failures, and content gating.</li>
+                        <li><strong>Agentic development:</strong> spec-driven planning with Claude Code, custom subagents for code review, database validation, and UI testing via Playwright MCP, plus skills and quality hooks.</li>
+                    </ul>
                 </section>
                 <section class="work">
                     <div class="work__title">
@@ -324,10 +503,12 @@
                         <span class="tag">Lead Engineer</span>
                     </div>
                     <h6>2021 - 2024, 3 yrs</h6>
-                    <p>Led the engineering team to develop a Progressive Web Application (PWA) using Python with Django for a mining industry tracking solution. Built an AI-powered chat assistant integrated with WhatsApp to enable executives to interact with mining operation data in real-time, providing insights and recommendations for operational efficiency and profitability.</p>
+                    <p data-views="product fsproduct">Built an AI-powered WhatsApp assistant connected to mining operations data, so executives could ask questions and get insights and recommendations from a chat. Led the engineering team behind the operations-tracking PWA with Python and Django.</p>
+                    <p data-views="fullstack frontend lead">Led the engineering team building a PWA for mining operations tracking with Python and Django, and an AI-powered WhatsApp assistant that lets executives query operational data and get insights and recommendations.</p>
                 </section>
             </div>
         </main>
+
         <script src="js/main.js"></script>
 
         <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
